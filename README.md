@@ -28,12 +28,17 @@ No sirvió: kernel LTS, apagado completo, reiniciar el bus I2C, retardo de arran
 |---|---|
 | `hypr/custom` | teclado `latam` (y `us` en un Evision AK820), escala 1.25, GPU principal |
 | `udev` | nombres fijos para las dos GPU (van en `/etc/udev/rules.d`) |
-| `fish` | rutas del SDK de Android |
-| `scripts` | instalación de illogical-impulse y herramientas de desarrollo |
+| `fish` | rutas del SDK de Android y paquetes globales de npm/pnpm sin sudo |
+| `nvim` | Neovim sobre LazyVim (LSP, formateo, depurador, pruebas); copiar a `~/.config/nvim` |
+| `scripts` | instalación de illogical-impulse, herramientas de desarrollo y editores |
 | `diagnostico` | scripts usados para investigar el touchpad |
 
 Las direcciones PCI (`01:00.0`, `05:00.0`) y los nombres de dispositivos son de este equipo: revísalos antes de usar nada en otro.
 
+## Claude Desktop en Hyprland
+
+Si avisa de que no puede guardar contraseñas, abrirlo con `claude-desktop --password-store=gnome-libsecret` (se puede añadir a las líneas `Exec` de su archivo `.desktop`).
+
 ## Licencia
 
-El código de `touchpad/` viene del kernel Linux y mantiene su licencia GPL-2.0 (ver cabeceras).
+`nvim/` parte de [LazyVim starter](https://github.com/LazyVim/starter) (Apache-2.0, ver `nvim/LICENSE`). El código de `touchpad/` viene del kernel Linux y mantiene su licencia GPL-2.0 (ver cabeceras).
