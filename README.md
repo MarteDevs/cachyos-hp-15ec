@@ -18,7 +18,7 @@ Arrancando a través del menú `F9` de la BIOS sí funciona.
     bash touchpad/instalar.sh      # permanente, con DKMS
     bash touchpad/desinstalar.sh   # volver al original
 
-Después de instalar, apaga y enciende. Probado en `linux-cachyos` 7.3.8; para `linux-cachyos-lts` 6.18 compila, pero no se ha probado en uso. `instalar.sh` usa `limine-mkinitcpio`: con otro gestor de arranque hay que cambiar esa línea.
+Después de instalar, apaga y enciende. Probado en `linux-cachyos` 7.3.8, incluidos los gestos y la suspensión y reanudación; para `linux-cachyos-lts` 6.18 compila, pero no se ha probado en uso. `instalar.sh` usa `limine-mkinitcpio`: con otro gestor de arranque hay que cambiar esa línea.
 
 No sirvió: kernel LTS, apagado completo, reiniciar el bus I2C, retardo de arranque en la BIOS ni `efibootmgr -t`.
 
