@@ -27,10 +27,11 @@ No sirvió: kernel LTS, apagado completo, reiniciar el bus I2C, retardo de arran
 | Carpeta | Contenido |
 |---|---|
 | `hypr/custom` | teclado `latam` (y `us` en un Evision AK820), escala 1.25, GPU principal |
+| `camara` | servicio de usuario con los ajustes de la webcam HP TrueVision (`~/.config/systemd/user`) |
 | `udev` | nombres fijos para las dos GPU (van en `/etc/udev/rules.d`) |
 | `fish` | rutas del SDK de Android y paquetes globales de npm/pnpm sin sudo |
 | `nvim` | Neovim sobre LazyVim (LSP, formateo, depurador, pruebas); copiar a `~/.config/nvim` |
-| `scripts` | instalación de illogical-impulse, herramientas de desarrollo y editores |
+| `scripts` | instalación de illogical-impulse, herramientas de desarrollo, editores y juegos |
 | `diagnostico` | scripts usados para investigar el touchpad |
 
 Las direcciones PCI (`01:00.0`, `05:00.0`) y los nombres de dispositivos son de este equipo: revísalos antes de usar nada en otro.
@@ -38,6 +39,16 @@ Las direcciones PCI (`01:00.0`, `05:00.0`) y los nombres de dispositivos son de 
 ## Claude Desktop en Hyprland
 
 Si avisa de que no puede guardar contraseñas, abrirlo con `claude-desktop --password-store=gnome-libsecret` (se puede añadir a las líneas `Exec` de su archivo `.desktop`).
+
+## Juegos
+
+`scripts/instalar-juegos.sh` instala Discord, Sober (Roblox) y Bottles (programas de Windows, con acceso solo a `~/Juegos`).
+
+Si en Sober la ventana *Security* se queda en blanco, se puede probar:
+
+    flatpak override --user --env=WEBKIT_DISABLE_DMABUF_RENDERER=1 --env=WEBKIT_DISABLE_COMPOSITING_MODE=1 org.vinegarhq.Sober
+
+No confirmamos que lo arregle: entramos con *Quick Sign-in* desde un navegador con la sesión ya abierta.
 
 ## Licencia
 
