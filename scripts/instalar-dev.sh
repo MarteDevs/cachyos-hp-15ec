@@ -14,9 +14,9 @@ sudo pacman -Syu --needed \
   steam lib32-nvidia-utils lib32-vulkan-radeon \
   android-tools google-cloud-cli
 
-echo "== 2/4 Paquetes del AUR (Chrome Dev y Android Studio)"
+echo "== 2/4 Paquetes del AUR (Chrome y Android Studio)"
 # yay puede mostrar preguntas sobre los PKGBUILD: Enter para continuar.
-yay -S --needed google-chrome-dev android-studio
+yay -S --needed google-chrome android-studio
 
 echo "== 3/4 Activar Docker"
 # Arranca solo cuando se usa, sin gastar RAM al encender.
@@ -34,6 +34,6 @@ EOF
 echo
 echo "== Versiones"
 git --version; python --version; node --version; npm --version; docker --version; docker compose version
-pacman -Q antigravity-cli brave-bin steam google-chrome-dev android-studio google-cloud-cli
+pacman -Q antigravity-cli brave-bin steam google-chrome android-studio google-cloud-cli
 echo
 echo "Listo. Cierra la sesión y vuelve a entrar para usar docker sin sudo."
