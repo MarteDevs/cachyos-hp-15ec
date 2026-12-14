@@ -1,0 +1,51 @@
+--- a/i2c-hid-core.c
++++ b/i2c-hid-core.c
+@@ -179,6 +179,17 @@
+ 	return quirks;
+ }
+ 
++static unsigned int retries = 200;
++module_param(retries, uint, 0644);
++MODULE_PARM_DESC(retries, "Attempts per I2C message when the device does not answer");
++
++/* -EREMOTEIO: nothing acknowledged, so it is safe to send the message again */
++#define I2C_HID_RETRY(ret, call) do {				\
++	unsigned int tries = 0;					\
++	while (((ret) = (call)) == -EREMOTEIO && ++tries < retries)	\
++		usleep_range(200, 400);				\
++} while (0)
++
+ static int i2c_hid_probe_address(struct i2c_hid *ihid)
+ {
+ 	int ret;
+@@ -189,11 +200,7 @@
+ 	 * short sleep to see if the device came alive on the bus. Certain
+ 	 * Weida Tech devices also need this.
+ 	 */
+-	ret = i2c_smbus_read_byte(ihid->client);
+-	if (ret < 0) {
+-		usleep_range(400, 500);
+-		ret = i2c_smbus_read_byte(ihid->client);
+-	}
++	I2C_HID_RETRY(ret, i2c_smbus_read_byte(ihid->client));
+ 	return ret < 0 ? ret : 0;
+ }
+ 
+@@ -225,7 +232,7 @@
+ 		n++;
+ 	}
+ 
+-	ret = i2c_transfer(client->adapter, msgs, n);
++	I2C_HID_RETRY(ret, i2c_transfer(client->adapter, msgs, n));
+ 
+ 	if (ret != n)
+ 		return ret < 0 ? ret : -EIO;
+@@ -536,7 +543,7 @@
+ 	if (size > ihid->bufsize)
+ 		size = ihid->bufsize;
+ 
+-	ret = i2c_master_recv(ihid->client, ihid->inbuf, size);
++	I2C_HID_RETRY(ret, i2c_master_recv(ihid->client, ihid->inbuf, size));
+ 	if (ret != size) {
+ 		if (ret < 0)
+ 			return;
