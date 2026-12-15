@@ -28,6 +28,8 @@ No sirvió: kernel LTS, apagado completo, reiniciar el bus I2C, retardo de arran
 |---|---|
 | `hypr/custom` | teclado `latam` (y `us` en un Evision AK820), escala 1.25, GPU principal |
 | `camara` | servicio de usuario con los ajustes de la webcam HP TrueVision (`~/.config/systemd/user`) |
+| `pantalla-inicio` | diseño de la pantalla de inicio (noctalia-greeter) |
+| `blender` | acceso que abre Blender con la NVIDIA |
 | `udev` | nombres fijos para las dos GPU (van en `/etc/udev/rules.d`) |
 | `fish` | rutas del SDK de Android y paquetes globales de npm/pnpm sin sudo |
 | `nvim` | Neovim sobre LazyVim (LSP, formateo, depurador, pruebas); copiar a `~/.config/nvim` |
@@ -49,6 +51,22 @@ Si en Sober la ventana *Security* se queda en blanco, se puede probar:
     flatpak override --user --env=WEBKIT_DISABLE_DMABUF_RENDERER=1 --env=WEBKIT_DISABLE_COMPOSITING_MODE=1 org.vinegarhq.Sober
 
 No confirmamos que lo arregle: entramos con *Quick Sign-in* desde un navegador con la sesión ya abierta.
+
+## Discos NTFS al arrancar
+
+`scripts/montar-discos.sh` añade a `/etc/fstab` las particiones que indiques por etiqueta, para que no pidan clave al abrirlas. Primero revisa con `--ver`. Cualquier programa de tu usuario podrá leerlas y modificarlas. Para deshacer: `sudo cp /etc/fstab.original /etc/fstab`.
+
+## Llavero al iniciar sesión
+
+Con greetd, el llavero de GNOME pide la clave otra vez. `scripts/llavero-al-entrar.sh` lo desbloquea con la de inicio de sesión. Para deshacer: `sudo cp /etc/pam.d/greetd.original /etc/pam.d/greetd`.
+
+## Pantalla de inicio
+
+En `pantalla-inicio/`: copia tu imagen como `fondo.jpg` y ejecuta `sudo ./instalar.sh` (`deshacer.sh` lo revierte). El diseño está preparado, pero no hemos confirmado cómo se ve al arrancar.
+
+## Blender con la NVIDIA
+
+Copia `blender/blender.desktop` a `~/.local/share/applications/`. En Blender, *Preferences → System → OptiX*; con OptiX no hizo falta instalar `cuda`.
 
 ## Licencia
 

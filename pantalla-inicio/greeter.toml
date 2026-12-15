@@ -1,0 +1,45 @@
+[session]
+default = "Hyprland"
+
+[user]
+default = "@USUARIO@"
+
+[appearance]
+scheme = "Synced"
+theme_mode = "dark"
+password_style = "random"
+hide_logo = true
+
+[appearance.palette]
+primary = "#a4c9fe"
+on_primary = "#00315c"
+secondary = "#bcc7db"
+on_secondary = "#263141"
+tertiary = "#d9bde3"
+on_tertiary = "#3c2946"
+error = "#ffb4ab"
+on_error = "#690005"
+surface = "#111318"
+on_surface = "#e1e2e9"
+surface_variant = "#43474e"
+on_surface_variant = "#c3c6cf"
+outline = "#8d9199"
+shadow = "#000000"
+hover = "#d9bde3"
+on_hover = "#3c2946"
+
+[appearance.wallpaper]
+path = "/var/lib/noctalia-greeter/fondo.jpg"
+fill_mode = "crop"
+blur = 0.35
+tint = 0.25
+
+[clock]
+position = "above-panel"
+time_format = "{:%H:%M}"
+date_format = "%A, %d de %B"
+time_font_size = 72
+date_font_size = 18
+
+[keyboard]
+layout = "latam"
