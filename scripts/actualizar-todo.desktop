@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Actualizar todo
+Comment=Actualiza el sistema y las herramientas comprobando que todo encaje, con respaldo y vuelta atrás
+Exec=kitty --hold --title "Actualizar todo" @HOME@/.local/bin/actualizar-todo aplicar
+Icon=system-software-update
+Terminal=false
+Categories=System;
+Keywords=actualizar;update;pacman;sistema;
