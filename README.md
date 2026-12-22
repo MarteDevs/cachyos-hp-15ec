@@ -26,7 +26,7 @@ No sirvió: kernel LTS, apagado completo, reiniciar el bus I2C, retardo de arran
 
 | Carpeta | Contenido |
 |---|---|
-| `hypr/custom` | teclado `latam` (y `us` en un Evision AK820), escala 1.25, GPU principal |
+| `hypr/custom` | teclado `latam` (y `us` en un Evision AK820), escala 1.25, GPU principal; `execs.lua` avisa tras arrancar una instantánea de Snapper |
 | `camara` | servicio de usuario con los ajustes de la webcam HP TrueVision (`~/.config/systemd/user`) |
 | `pantalla-inicio` | diseño de la pantalla de inicio (noctalia-greeter) |
 | `blender` | acceso que abre Blender con la NVIDIA |
