@@ -31,9 +31,9 @@ No sirvió: kernel LTS, apagado completo, reiniciar el bus I2C, retardo de arran
 | `pantalla-inicio` | diseño de la pantalla de inicio (noctalia-greeter) |
 | `blender` | acceso que abre Blender con la NVIDIA |
 | `udev` | nombres fijos para las dos GPU (van en `/etc/udev/rules.d`) |
-| `fish` | rutas del SDK de Android y paquetes globales de npm/pnpm sin sudo |
+| `fish` | rutas del SDK de Android, `JAVA_HOME` (sigue al Java predeterminado de `archlinux-java`) y paquetes globales de npm/pnpm sin sudo; copiar a `~/.config/fish/conf.d` |
 | `nvim` | Neovim sobre LazyVim (LSP, formateo, depurador, pruebas); copiar a `~/.config/nvim` |
-| `scripts` | instalación de illogical-impulse, herramientas de desarrollo, editores y juegos |
+| `scripts` | instalación de illogical-impulse, herramientas de desarrollo, editores y juegos, y actualización con comprobación de compatibilidad (`actualizar.sh`) |
 | `diagnostico` | scripts usados para investigar el touchpad |
 
 Las direcciones PCI (`01:00.0`, `05:00.0`) y los nombres de dispositivos son de este equipo: revísalos antes de usar nada en otro.
@@ -67,6 +67,17 @@ En `pantalla-inicio/`: copia tu imagen como `fondo.jpg` y ejecuta `sudo ./instal
 ## Blender con la NVIDIA
 
 Copia `blender/blender.desktop` a `~/.local/share/applications/`. En Blender, *Preferences → System → OptiX*; con OptiX no hizo falta instalar `cuda`.
+
+## Actualizar todo comprobando que encaje
+
+`scripts/actualizar.sh` (con `actualizar.py` al lado) actualiza el sistema y las herramientas, y antes y después comprueba que las versiones sean compatibles entre sí. Un enlace en `~/.local/bin` permite llamarlo desde cualquier sitio: `ln -s ~/cachyos-hp-15ec/scripts/actualizar.sh ~/.local/bin/actualizar-todo`.
+
+    actualizar-todo comprobar [proyecto ...]   # solo lee: no instala ni pide contraseña
+    actualizar-todo aplicar   [proyecto ...]   # previa → respaldo → sudo pacman -Syu → posterior → rustup/pipx → firmas
+
+Pregunta antes de cada paso y nunca usa `--noconfirm`, `pacman -Sy` ni toca `SigLevel`. La compatibilidad se comprueba de verdad en copias temporales: `uv` resuelve los `requirements*.txt` y `npm` (`--package-lock-only`) los `package.json`, con las versiones fijadas y con las últimas; también cruza Java con Gradle (tabla de docs.gradle.org), `required_version` de Terraform con el instalado y los `engines` de cada MCP fijado con tu Node. Necesita `uv`, `npm`, `pipx` y `checkupdates` (`pacman-contrib`); `pip-audit`, `terraform` y `rustup` si los usas.
+
+**Probado:** `comprobar`, incluida la detección de tres incompatibilidades sembradas. **No probado:** `aplicar` completo (necesita `sudo`).
 
 ## Licencia
 
